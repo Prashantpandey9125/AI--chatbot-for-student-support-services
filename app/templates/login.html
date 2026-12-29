@@ -1,0 +1,455 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}Login | EduConnect AI{% endblock %}
+
+{% block content %}
+
+<style>
+.auth-page {
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    background: #ffffff !important;
+    animation: pageEnter .7s ease;
+}
+
+@keyframes pageEnter {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-layout {
+    width: 100%;
+    max-width: 1020px;
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    background: #ffffff;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid #e6edf8;
+    box-shadow: 0 20px 65px rgba(23,57,105,.10);
+}
+
+.auth-intro {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 48px;
+    color: white;
+    background: linear-gradient(145deg,#09265f,#1254ad,#398ef0);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-intro:before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -160px;
+    top: -120px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 0 0 35px rgba(255,255,255,.035),
+                0 0 0 70px rgba(255,255,255,.025);
+}
+
+.auth-intro:after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    bottom: -130px;
+    left: -80px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.brand-mark {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 19px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    font-size: 29px;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 1;
+    margin: 45px 0;
+}
+
+.intro-tag {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #e5f1ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.intro-content h1 {
+    margin-top: 22px;
+    font-size: clamp(32px,4vw,43px);
+    line-height: 1.2;
+    font-weight: 850;
+}
+
+.intro-content p {
+    color: #d6e7ff;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 17px;
+}
+
+.intro-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e4efff;
+    font-size: 12px;
+}
+
+.intro-feature i {
+    font-size: 20px;
+}
+
+.intro-footer {
+    color: #c4dcff;
+    font-size: 11px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-form-area {
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff !important;
+}
+
+.form-top-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: #edf5ff;
+    color: #1769d2;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.auth-eyebrow {
+    color: #2878d5;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.2px;
+}
+
+.auth-form-area h2 {
+    color: #142b4d;
+    font-weight: 850;
+    font-size: 31px;
+}
+
+.auth-description {
+    color: #8290a5;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.auth-form-area .form-label {
+    font-size: 12px;
+    color: #354966;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.auth-form-area .input-group {
+    border: 1px solid #e0e8f3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: .25s ease;
+}
+
+.auth-form-area .input-group:focus-within {
+    border-color: #3989e8;
+    box-shadow: 0 0 0 4px rgba(42,126,220,.10);
+}
+
+.auth-form-area .input-group-text {
+    border: 0;
+    background: #ffffff;
+    padding-left: 15px;
+    color: #3981cf;
+}
+
+.auth-form-area .form-control {
+    min-height: 51px;
+    border: 0;
+    background: #ffffff;
+    box-shadow: none !important;
+    font-size: 13px;
+}
+
+.password-toggle {
+    border: 0;
+    background: #ffffff;
+    color: #71829a;
+    padding: 0 16px;
+}
+
+.password-toggle:hover {
+    color: #1769d2;
+}
+
+.forgot-link {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+    margin-bottom: 22px;
+    color: #1769d2;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    color: #0b438d;
+    text-decoration: underline;
+}
+
+.auth-submit {
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    color: white;
+    font-weight: 750;
+    font-size: 14px;
+    background: linear-gradient(105deg,#1556b8,#3289eb);
+    box-shadow: 0 9px 20px rgba(35,112,207,.20);
+    transition: .25s ease;
+}
+
+.auth-submit:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 13px 25px rgba(35,112,207,.29);
+}
+
+.auth-bottom {
+    color: #8491a4;
+    font-size: 12px;
+}
+
+.auth-bottom a {
+    color: #1769d2;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.security-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    color: #91a0b2;
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+@media(max-width:760px) {
+    .auth-page { padding: 20px 10px; }
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .auth-intro { padding: 30px; }
+    .intro-content { margin: 30px 0; }
+    .intro-content h1 { font-size: 29px; }
+    .auth-form-area { padding: 35px 27px; }
+}
+</style>
+
+<div class="auth-page">
+    <div class="auth-layout">
+
+        <section class="auth-intro">
+            <div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="brand-mark">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                    <div>
+                        <div class="brand-name">EduConnect AI</div>
+                        <div class="small text-white-50">Student Support Platform</div>
+                    </div>
+                </div>
+
+                <div class="intro-content">
+                    <span class="intro-tag">
+                        <i class="bi bi-stars me-1"></i>
+                        YOUR SMART LEARNING PARTNER
+                    </span>
+
+                    <h1>Learn smarter.<br>Grow faster.</h1>
+
+                    <p>
+                        Your personal AI-powered student assistant is
+                        here to help with learning, academic questions
+                        and student support — all in one place.
+                    </p>
+
+                    <div class="intro-feature mt-4">
+                        <i class="bi bi-shield-check"></i>
+                        Secure student workspace
+                    </div>
+
+                    <div class="intro-feature mt-3">
+                        <i class="bi bi-robot"></i>
+                        AI-powered academic assistance
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-footer">
+                <i class="bi bi-stars me-1"></i>
+                Empowering students with intelligent support.
+            </div>
+        </section>
+
+        <section class="auth-form-area">
+
+            <div class="form-top-icon">
+                <i class="bi bi-person-lock"></i>
+            </div>
+
+            <span class="auth-eyebrow">WELCOME BACK</span>
+            <h2 class="mt-2 mb-2">Sign in</h2>
+
+            <p class="auth-description">
+                Enter your account details to access your workspace.
+            </p>
+
+            <form method="post">
+
+                <div class="mb-4">
+                    <label class="form-label" for="loginEmail">
+                        Email address
+                    </label>
+
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-envelope"></i>
+                        </span>
+
+                        <input class="form-control"
+                               type="email"
+                               name="email"
+                               id="loginEmail"
+                               placeholder="you@example.com"
+                               autocomplete="email"
+                               required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label" for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-lock"></i>
+                        </span>
+
+                        <input class="form-control"
+                               type="password"
+                               name="password"
+                               id="loginPassword"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button class="password-toggle"
+                                type="button"
+                                id="togglePassword"
+                                aria-label="Show password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FORGOT PASSWORD LINK -->
+                <a href="{{ url_for('auth.forgot_password') }}"
+                   class="forgot-link">
+                    <i class="bi bi-key me-1"></i>
+                    Forgot Password?
+                </a>
+
+                <button type="submit" class="btn auth-submit w-100">
+                    Sign in to your account
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+
+            </form>
+
+            <div class="auth-bottom text-center mt-4">
+                Don't have an account?
+                <a href="{{ url_for('auth.register') }}">
+                    Create an account
+                </a>
+            </div>
+
+            <div class="security-note">
+                <i class="bi bi-shield-lock-fill"></i>
+                Your account access is protected.
+            </div>
+
+        </section>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const password = document.getElementById("loginPassword");
+    const toggle = document.getElementById("togglePassword");
+
+    if (password && toggle) {
+        toggle.addEventListener("click", function () {
+            const show = password.type === "password";
+            password.type = show ? "text" : "password";
+
+            toggle.innerHTML = show
+                ? '<i class="bi bi-eye-slash"></i>'
+                : '<i class="bi bi-eye"></i>';
+
+            toggle.setAttribute("aria-label",
+                show ? "Hide password" : "Show password");
+        });
+    }
+});
+</script>
+
+{% endblock %}
+```

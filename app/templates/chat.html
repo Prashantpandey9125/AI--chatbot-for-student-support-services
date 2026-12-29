@@ -1,0 +1,1123 @@
+
+{% extends 'base.html' %}
+
+{% block title %}AI Chat · StudentSupport AI{% endblock %}
+
+{% block content %}
+
+<style>
+/* MAIN CHAT LAYOUT */
+.chat-layout {
+    display: grid;
+    grid-template-columns: 285px minmax(0, 1fr);
+    gap: 22px;
+    min-height: 75vh;
+    animation: chatAppear .6s ease;
+}
+
+@keyframes chatAppear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* SIDEBAR */
+.chat-sidebar {
+    background: linear-gradient(155deg, #102448, #173d78 65%, #2563eb);
+    border-radius: 22px;
+    padding: 23px 17px;
+    color: white;
+    box-shadow: 0 15px 40px rgba(30, 64, 175, .18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.chat-sidebar::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    background: rgba(96,165,250,.16);
+    border-radius: 50%;
+    filter: blur(35px);
+    top: -90px;
+    right: -80px;
+    pointer-events: none;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.sidebar-brand-icon {
+    width: 43px;
+    height: 43px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.sidebar-brand strong {
+    display: block;
+    font-size: 15px;
+    color: white;
+}
+
+.sidebar-brand small {
+    color: #bfdbfe;
+    font-size: 11px;
+}
+
+.new-chat-btn {
+    width: 100%;
+    padding: 13px;
+    background: white;
+    color: #1d4ed8;
+    border: none;
+    border-radius: 13px;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: left;
+    transition: .25s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.new-chat-btn:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0,0,0,.12);
+}
+
+.history-heading {
+    margin: 27px 0 12px;
+    color: #93c5fd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 48vh;
+    overflow-y: auto;
+}
+
+/* CHAT HISTORY ITEM */
+.session-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 10px;
+    transition: .2s ease;
+    min-width: 0;
+}
+
+.session-item:hover {
+    background: rgba(255,255,255,.12);
+}
+
+.session-link {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 12px;
+    border-radius: 10px;
+    color: #dbeafe;
+    font-size: 12px;
+    text-decoration: none;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: .2s ease;
+}
+
+.session-link:hover,
+.session-link.active {
+    color: white;
+    background: rgba(255,255,255,.15);
+}
+
+.session-link.active {
+    border-left: 3px solid #93c5fd;
+}
+
+/* DELETE BUTTON */
+.session-delete-form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.session-delete-btn {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #bfdbfe;
+    font-size: 14px;
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+.session-delete-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.session-item.active {
+    background: rgba(255,255,255,.15);
+}
+
+.session-item.active .session-link {
+    color: white;
+}
+
+.no-history {
+    font-size: 12px;
+    color: #bfdbfe;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.sidebar-info {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 13px;
+    padding: 13px;
+}
+
+.sidebar-info strong {
+    font-size: 12px;
+    color: white;
+}
+
+.sidebar-info p {
+    color: #bfdbfe;
+    font-size: 10px;
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
+
+/* MAIN CHAT PANEL */
+.chat-main {
+    min-width: 0;
+    background: white;
+    border: 1px solid #e5edfa;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 75vh;
+    box-shadow: 0 12px 40px rgba(30,64,175,.07);
+}
+
+.chat-top {
+    padding: 19px 25px;
+    border-bottom: 1px solid #edf2fa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(120deg,#fff,#f4f8ff);
+}
+
+.chat-title-area {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.ai-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 22px;
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    box-shadow: 0 6px 17px rgba(37,99,235,.25);
+    animation: avatarGlow 3s infinite alternate;
+}
+
+@keyframes avatarGlow {
+    from { box-shadow: 0 5px 15px rgba(37,99,235,.2); }
+    to { box-shadow: 0 5px 24px rgba(124,58,237,.4); }
+}
+
+.chat-title-area h5 {
+    font-size: 15px;
+    margin: 0 0 4px;
+    color: #172b4d;
+    font-weight: 800;
+}
+
+.chat-subtitle {
+    color: #8190a7;
+    font-size: 11px;
+}
+
+.online-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #d1fae5;
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.online-dot {
+    width: 7px;
+    height: 7px;
+    background: #10b981;
+    border-radius: 50%;
+    animation: pulseDot 1.5s infinite;
+}
+
+@keyframes pulseDot {
+    50% { opacity: .4; transform: scale(.75); }
+}
+
+/* MESSAGE AREA */
+.messages {
+    flex: 1;
+    padding: 28px;
+    overflow-y: auto;
+    min-height: 400px;
+    max-height: 58vh;
+    background:
+        radial-gradient(ellipse at 5% 5%,rgba(219,234,254,.35),transparent 45%),
+        #fbfdff;
+}
+
+.message-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    animation: messageIn .35s ease both;
+}
+
+@keyframes messageIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-row.mine {
+    justify-content: flex-end;
+}
+
+.message-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #e0ecff;
+    color: #2563eb;
+    font-size: 14px;
+}
+
+.message-content {
+    max-width: min(78%, 650px);
+}
+
+.message-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: #8795a9;
+    margin: 0 0 6px 3px;
+}
+
+.message {
+    padding: 13px 17px;
+    border-radius: 15px;
+    font-size: 13px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.mine {
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    color: white;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 5px 14px rgba(37,99,235,.15);
+}
+
+.message.theirs {
+    background: white;
+    color: #334155;
+    border: 1px solid #e6edf7;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 4px 14px rgba(15,23,42,.035);
+}
+
+.message-row.mine .message-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.message-row.mine .message-label {
+    margin-right: 3px;
+}
+
+/* TYPING ANIMATION */
+.typing-bubble {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    min-width: 65px;
+    min-height: 43px;
+}
+
+.typing-bubble span {
+    height: 7px;
+    width: 7px;
+    background: #3b82f6;
+    border-radius: 50%;
+    animation: typing 1s infinite ease-in-out;
+}
+
+.typing-bubble span:nth-child(2) { animation-delay: .15s; }
+.typing-bubble span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes typing {
+    0%,60%,100% { transform: translateY(0); opacity: .45; }
+    30% { transform: translateY(-7px); opacity: 1; }
+}
+
+/* WELCOME SCREEN */
+.empty-chat {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.welcome-icon {
+    width: 85px;
+    height: 85px;
+    display: grid;
+    place-items: center;
+    font-size: 39px;
+    color: white;
+    border-radius: 27px;
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    box-shadow: 0 12px 35px rgba(37,99,235,.23);
+    animation: floatIcon 3s ease-in-out infinite;
+    margin-bottom: 23px;
+}
+
+@keyframes floatIcon {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+.empty-chat h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #172b4d;
+    margin-bottom: 9px;
+}
+
+.empty-chat > p {
+    font-size: 13px;
+    color: #8492a6;
+}
+
+.suggestion-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    width: min(100%,540px);
+    margin-top: 22px;
+}
+
+.suggestion-btn {
+    text-align: left;
+    padding: 14px;
+    background: white;
+    border: 1px solid #e4ebf6;
+    border-radius: 13px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #40516b;
+    transition: .25s;
+    line-height: 1.5;
+}
+
+.suggestion-btn i {
+    color: #2563eb;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.suggestion-btn:hover {
+    border-color: #93c5fd;
+    background: #f4f8ff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37,99,235,.08);
+}
+
+/* COMPOSER */
+.chat-compose-wrap {
+    padding: 17px 23px 20px;
+    background: white;
+    border-top: 1px solid #edf2fa;
+}
+
+.chat-compose {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8faff;
+    border: 1px solid #dfe8f5;
+    padding: 7px;
+    border-radius: 15px;
+    transition: .2s;
+}
+
+.chat-compose:focus-within {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(37,99,235,.07);
+    background: white;
+}
+
+.chat-compose input {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    min-height: 42px;
+    padding-left: 12px;
+    font-size: 13px;
+}
+
+.chat-compose input:focus {
+    outline: none;
+}
+
+.chat-compose button {
+    min-width: 105px;
+    min-height: 42px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.chat-hint {
+    text-align: center;
+    font-size: 10px;
+    color: #9aa8bb;
+    margin-top: 10px;
+}
+
+/* MOBILE */
+@media(max-width: 991px) {
+    .chat-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-sidebar {
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .history-heading {
+        margin-top: 17px;
+    }
+
+    .session-list {
+        max-height: 130px;
+    }
+
+    .chat-main {
+        min-height: 70vh;
+    }
+}
+
+@media(max-width: 576px) {
+    .chat-top {
+        padding: 15px;
+    }
+
+    .messages {
+        padding: 17px 12px;
+        min-height: 350px;
+        max-height: 55vh;
+    }
+
+    .message-content {
+        max-width: 88%;
+    }
+
+    .empty-chat {
+        min-height: 350px;
+        padding: 15px 5px;
+    }
+
+    .empty-chat h3 {
+        font-size: 20px;
+    }
+
+    .suggestion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-compose-wrap {
+        padding: 12px;
+    }
+
+    .online-status {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+
+<div class="chat-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="chat-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="bi bi-stars"></i>
+            </div>
+            <div>
+                <strong>StudentSupport AI</strong>
+                <small>Your intelligent study partner</small>
+            </div>
+        </div>
+
+        <button id="newChat" class="new-chat-btn" type="button">
+            <i class="bi bi-plus-circle me-2"></i>
+            New conversation
+        </button>
+
+        <div class="history-heading">
+            <i class="bi bi-clock-history me-1"></i> YOUR CONVERSATIONS
+        </div>
+
+        <!-- CHAT HISTORY WITH DELETE OPTION -->
+        <div class="session-list">
+
+            {% for s in sessions %}
+
+            <div class="session-item {% if active_session and active_session.id == s.id %}active{% endif %}">
+
+                <a class="session-link {% if active_session and active_session.id == s.id %}active{% endif %}"
+                   href="{{ url_for('chat.open_chat', session_id=s.id) }}"
+                   title="{{ s.title }}">
+
+                    <i class="bi bi-chat-left-text me-2"></i>
+                    {{ s.title|truncate(32) }}
+
+                </a>
+
+                <form class="session-delete-form"
+                      method="POST"
+                      action="{{ url_for('chat.delete_chat', session_id=s.id) }}"
+                      onsubmit="return confirm('Are you sure you want to delete this conversation? This action cannot be undone.');">
+
+                    <button type="submit"
+                            class="session-delete-btn"
+                            title="Delete conversation"
+                            aria-label="Delete conversation">
+
+                        <i class="bi bi-trash3"></i>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% else %}
+
+            <p class="no-history">
+                Your conversations will appear here.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-info">
+                <strong>
+                    <i class="bi bi-lightbulb me-1"></i> Study smarter
+                </strong>
+                <p>Ask questions, prepare for exams and explore your career possibilities with AI.</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CHAT -->
+    <section class="chat-main">
+
+        <header class="chat-top">
+
+            <div class="chat-title-area">
+
+                <div class="ai-avatar">
+                    <i class="bi bi-stars"></i>
+                </div>
+
+                <div>
+                    <h5>Student Support Assistant</h5>
+                    <div class="chat-subtitle">
+                        Your personal AI learning companion
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="online-status">
+                <span class="online-dot"></span>
+                AI Assistant
+            </div>
+
+        </header>
+
+        <div id="messages" class="messages">
+
+            {% if active_session %}
+
+                {% for m in active_session.messages %}
+
+                <div class="message-row {{ 'mine' if m.sender == 'user' else 'theirs' }}">
+
+                    {% if m.sender != 'user' %}
+                    <div class="message-avatar">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="message-content">
+
+                        <div class="message-label">
+                            {{ 'You' if m.sender == 'user' else 'StudentSupport AI' }}
+                        </div>
+
+                        <div class="message {{ 'mine' if m.sender == 'user' else 'theirs' }}">
+                            {{ m.content }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-chat" id="welcomeScreen">
+
+                    <div class="welcome-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <h3>How can I help you today?</h3>
+
+                    <p>Your AI assistant is ready. What would you like to learn?</p>
+
+                    <div class="suggestion-grid">
+
+                        <button class="suggestion-btn" data-prompt="Explain Python programming in simple words.">
+                            <i class="bi bi-code-slash"></i>
+                            Explain Python programming
+                        </button>
+
+                        <button class="suggestion-btn" data-prompt="Create a 7-day study timetable for my exams.">
+                            <i class="bi bi-calendar-check"></i>
+                            Create my exam study plan
+                        </button>
+
+                        <button class="suggestion-btn" data-prompt="How can I prepare for a technical interview?">
+                            <i class="bi bi-briefcase"></i>
+                            Technical interview preparation
+                        </button>
+
+                        <button class="suggestion-btn" data-prompt="Explain Artificial Intelligence in simple words.">
+                            <i class="bi bi-cpu"></i>
+                            Learn about Artificial Intelligence
+                        </button>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        {% if active_session %}
+
+        <div class="chat-compose-wrap">
+
+            <form id="chatForm" class="chat-compose">
+
+                <input id="messageInput"
+                       class="form-control"
+                       placeholder="Ask anything about studies, exams or careers..."
+                       maxlength="4000"
+                       autocomplete="off"
+                       required>
+
+                <button id="sendBtn" class="btn btn-primary" type="submit">
+                    <i class="bi bi-send-fill me-1"></i> Send
+                </button>
+
+            </form>
+
+            <div class="chat-hint">
+                <i class="bi bi-shield-check"></i>
+                AI can make mistakes. Verify important academic information.
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="chat-compose-wrap">
+
+            <div class="chat-hint">
+                Start a new conversation to begin chatting with your AI assistant.
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const newBtn = document.getElementById('newChat');
+
+    // CREATE NEW CHAT
+    if (newBtn) {
+
+        newBtn.addEventListener('click', async function () {
+
+            newBtn.disabled = true;
+            newBtn.innerHTML = '<i class="bi bi-arrow-repeat"></i> Creating...';
+
+            try {
+
+                const response = await fetch(
+                    '{{ url_for("chat.new_chat") }}',
+                    { method: 'POST' }
+                );
+
+                if (!response.ok) {
+                    throw new Error('Could not create new conversation.');
+                }
+
+                const data = await response.json();
+
+                location.href = '/chat/' + data.session_id;
+
+            } catch (error) {
+
+                alert(error.message);
+
+                newBtn.disabled = false;
+                newBtn.innerHTML = '<i class="bi bi-plus-circle me-2"></i> New conversation';
+
+            }
+
+        });
+
+    }
+
+    const form = document.getElementById('chatForm');
+    const box = document.getElementById('messages');
+
+    // SCROLL TO LATEST MESSAGE
+    if (box) {
+        box.scrollTop = box.scrollHeight;
+    }
+
+    // ADD MESSAGE
+    function addMessage(who, message) {
+
+        const row = document.createElement('div');
+        row.className = 'message-row ' + (who === 'You' ? 'mine' : 'theirs');
+
+        if (who !== 'You') {
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.innerHTML = '<i class="bi bi-stars"></i>';
+
+            row.appendChild(avatar);
+
+        }
+
+        const content = document.createElement('div');
+        content.className = 'message-content';
+
+        const label = document.createElement('div');
+        label.className = 'message-label';
+        label.textContent = who === 'You' ? 'You' : 'StudentSupport AI';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'message ' + (who === 'You' ? 'mine' : 'theirs');
+
+        bubble.textContent = message;
+
+        content.appendChild(label);
+        content.appendChild(bubble);
+
+        row.appendChild(content);
+
+        box.appendChild(row);
+        box.scrollTop = box.scrollHeight;
+
+        return row;
+
+    }
+
+    // AI TYPING INDICATOR
+    function addTyping() {
+
+        const row = document.createElement('div');
+        row.className = 'message-row theirs';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'message-avatar';
+        avatar.innerHTML = '<i class="bi bi-stars"></i>';
+
+        const content = document.createElement('div');
+        content.className = 'message-content';
+
+        const label = document.createElement('div');
+        label.className = 'message-label';
+        label.textContent = 'StudentSupport AI is thinking';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'message theirs typing-bubble';
+
+        for (let i = 0; i < 3; i++) {
+            bubble.appendChild(document.createElement('span'));
+        }
+
+        content.appendChild(label);
+        content.appendChild(bubble);
+
+        row.appendChild(avatar);
+        row.appendChild(content);
+
+        box.appendChild(row);
+        box.scrollTop = box.scrollHeight;
+
+        return row;
+
+    }
+
+    // SEND MESSAGE
+    if (form) {
+
+        const input = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        form.addEventListener('submit', async function (event) {
+
+            event.preventDefault();
+
+            const message = input.value.trim();
+
+            if (!message || sendBtn.disabled) return;
+
+            const welcome = document.getElementById('welcomeScreen');
+
+            if (welcome) {
+                welcome.remove();
+            }
+
+            input.value = '';
+            input.disabled = true;
+            sendBtn.disabled = true;
+
+            addMessage('You', message);
+
+            sendBtn.innerHTML = '<i class="bi bi-arrow-repeat"></i> Thinking';
+
+            const waiting = addTyping();
+
+            const controller = new AbortController();
+
+            const timeout = setTimeout(function () {
+                controller.abort();
+            }, 120000);
+
+            try {
+
+                const response = await fetch(
+                    '{{ url_for("chat.send_message", session_id=active_session.id if active_session else 0) }}',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            message: message
+                        }),
+                        signal: controller.signal
+                    }
+                );
+
+                const data = await response.json();
+
+                waiting.remove();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.error || data.answer || 'Server request failed.'
+                    );
+                }
+
+                if (!data.answer) {
+                    throw new Error('AI returned an empty response.');
+                }
+
+                addMessage('Assistant', data.answer);
+
+            } catch (error) {
+
+                waiting.remove();
+
+                const errorMessage = error.name === 'AbortError'
+                    ? 'Request timed out. Please try again.'
+                    : error.message;
+
+                addMessage('Assistant', 'Error: ' + errorMessage);
+
+            } finally {
+
+                clearTimeout(timeout);
+
+                input.disabled = false;
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="bi bi-send-fill me-1"></i> Send';
+
+                input.focus();
+
+            }
+
+        });
+
+    }
+
+    // SUGGESTED QUESTIONS
+    document.querySelectorAll('.suggestion-btn').forEach(function (button) {
+
+        button.addEventListener('click', async function () {
+
+            const prompt = button.dataset.prompt;
+
+            // CREATE CONVERSATION FIRST IF NONE IS OPEN
+            if (!document.getElementById('chatForm')) {
+
+                try {
+
+                    const response = await fetch(
+                        '{{ url_for("chat.new_chat") }}',
+                        { method: 'POST' }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Could not create conversation.');
+                    }
+
+                    const data = await response.json();
+
+                    sessionStorage.setItem('student_ai_first_prompt', prompt);
+
+                    location.href = '/chat/' + data.session_id;
+
+                } catch (error) {
+
+                    alert(error.message);
+
+                }
+
+                return;
+
+            }
+
+            const input = document.getElementById('messageInput');
+
+            input.value = prompt;
+
+            document.getElementById('chatForm').requestSubmit();
+
+        });
+
+    });
+
+    // SEND SAVED SUGGESTION AFTER OPENING NEW CONVERSATION
+    const savedPrompt = sessionStorage.getItem('student_ai_first_prompt');
+
+    if (savedPrompt && document.getElementById('chatForm')) {
+
+        sessionStorage.removeItem('student_ai_first_prompt');
+
+        const input = document.getElementById('messageInput');
+
+        input.value = savedPrompt;
+
+        document.getElementById('chatForm').requestSubmit();
+
+    }
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,249 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register | StudentSupport AI{% endblock %}
+
+{% block content %}
+
+<style>
+.register-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 12px;
+    animation: registerFade .7s ease;
+}
+@keyframes registerFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.register-layout {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border-radius: 25px;
+    background: white;
+    border: 1px solid #e7edf7;
+    box-shadow: 0 20px 65px rgba(28,67,125,.12);
+}
+.register-intro {
+    padding: 48px 38px;
+    color: white;
+    background: linear-gradient(145deg,#102f78,#1769d2,#3698f5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.register-intro:after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 35px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -90px;
+}
+.register-symbol {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 18px;
+    font-size: 27px;
+    margin-bottom: 23px;
+}
+.register-intro h2 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+.register-intro p {
+    color: #dceaff;
+    line-height: 1.8;
+}
+.register-form-area {
+    padding: 42px 38px;
+}
+.register-eyebrow {
+    color: #1769d2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.register-form-area h2 {
+    font-weight: 800;
+    color: #172b4d;
+}
+.register-form-area .form-control {
+    min-height: 46px;
+    border-radius: 11px;
+    border: 1px solid #dce5f1;
+    background: #f9fbff;
+    padding: 10px 13px;
+}
+.register-form-area .form-control:focus {
+    background: white;
+    border-color: #3989e8;
+    box-shadow: 0 0 0 4px rgba(42,126,220,.10);
+}
+.register-form-area .form-label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #344968;
+}
+.register-submit {
+    min-height: 49px;
+    border-radius: 11px;
+    font-weight: 700;
+    background: linear-gradient(100deg,#1556b8,#2787e8);
+    border: none;
+    transition: .25s;
+}
+.register-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(23,105,210,.23);
+}
+.register-bottom a {
+    color: #1769d2;
+    font-weight: 700;
+    text-decoration: none;
+}
+.register-bottom a:hover { text-decoration: underline; }
+@media(max-width:700px) {
+    .register-layout { grid-template-columns: 1fr; }
+    .register-intro { padding: 28px; }
+    .register-intro h2 { font-size: 25px; }
+    .register-form-area { padding: 30px 24px; }
+}
+</style>
+
+<div class="register-page">
+    <div class="register-layout">
+
+        <div class="register-intro">
+            <div class="register-symbol">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <span class="small fw-bold mb-3" style="letter-spacing:2px">
+                JOIN OUR COMMUNITY
+            </span>
+
+            <h2>Your journey to smarter learning starts here.</h2>
+
+            <p class="mt-3 mb-0">
+                Create your account and get access to your AI student
+                assistant, conversations and support services.
+            </p>
+
+            <div class="mt-4 small" style="color:#dceaff">
+                <i class="bi bi-shield-check me-2"></i>
+                Simple. Smart. Student-focused.
+            </div>
+        </div>
+
+        <div class="register-form-area">
+            <span class="register-eyebrow">CREATE YOUR ACCOUNT</span>
+
+            <h2 class="mt-2">Get started</h2>
+
+            <p class="text-secondary small mb-4">
+                Fill in your details to create your account.
+            </p>
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Full name</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-person text-primary"></i>
+                        </span>
+                        <input class="form-control"
+                               name="full_name"
+                               maxlength="120"
+                               placeholder="Enter your full name"
+                               autocomplete="name"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-envelope text-primary"></i>
+                        </span>
+                        <input class="form-control"
+                               type="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-lock text-primary"></i>
+                        </span>
+                        <input class="form-control"
+                               type="password"
+                               name="password"
+                               id="registerPassword"
+                               minlength="8"
+                               placeholder="Create a password"
+                               autocomplete="new-password"
+                               required>
+                        <button class="btn btn-outline-secondary"
+                                type="button"
+                                id="toggleRegisterPassword"
+                                aria-label="Show password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-text">Password must contain at least 8 characters.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary register-submit w-100 mt-2">
+                    Create account <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+
+            </form>
+
+            <div class="register-bottom text-center mt-4 small text-secondary">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}">Sign in</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const password = document.getElementById("registerPassword");
+    const toggle = document.getElementById("toggleRegisterPassword");
+
+    toggle.addEventListener("click", function () {
+        const isPassword = password.type === "password";
+        password.type = isPassword ? "text" : "password";
+
+        toggle.innerHTML = isPassword
+            ? '<i class="bi bi-eye-slash"></i>'
+            : '<i class="bi bi-eye"></i>';
+    });
+});
+</script>
+
+{% endblock %}

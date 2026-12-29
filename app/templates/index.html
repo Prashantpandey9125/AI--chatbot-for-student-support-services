@@ -1,0 +1,379 @@
+
+{% extends 'base.html' %}
+
+{% block title %}EduConnect AI | Smart Student Support{% endblock %}
+
+{% block content %}
+
+<style>
+.landing {
+    animation: landingFade .7s ease;
+}
+@keyframes landingFade {
+    from { opacity:0; transform:translateY(18px); }
+    to { opacity:1; transform:translateY(0); }
+}
+.landing-hero {
+    position:relative;
+    overflow:hidden;
+    border-radius:26px;
+    padding:55px 42px;
+    background:linear-gradient(125deg,#102f78,#1769d2,#3999f5);
+    color:white;
+    box-shadow:0 18px 45px rgba(23,105,210,.18);
+}
+.landing-hero:after {
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border:45px solid rgba(255,255,255,.09);
+    border-radius:50%;
+    right:-100px;
+    top:-120px;
+}
+.hero-content { position:relative; z-index:2; }
+.landing-tag {
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:30px;
+    background:rgba(255,255,255,.14);
+    color:#e1efff;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+.landing-hero h1 {
+    font-size:clamp(35px,5vw,55px);
+    font-weight:850;
+    line-height:1.13;
+    letter-spacing:-1.5px;
+}
+.landing-gradient {
+    color:#b9ddff;
+}
+.landing-hero p {
+    color:#e0edff;
+    max-width:550px;
+    line-height:1.8;
+}
+.landing-primary {
+    background:white;
+    color:#1556ae;
+    border:0;
+    border-radius:11px;
+    padding:12px 22px;
+    font-weight:750;
+    transition:.25s;
+}
+.landing-primary:hover {
+    background:#eaf3ff;
+    color:#123b91;
+    transform:translateY(-3px);
+}
+.landing-secondary {
+    border:1px solid rgba(255,255,255,.6);
+    color:white;
+    border-radius:11px;
+    padding:12px 22px;
+    font-weight:650;
+}
+.landing-secondary:hover {
+    background:rgba(255,255,255,.14);
+    color:white;
+}
+.ai-preview {
+    position:relative;
+    z-index:2;
+    background:white;
+    color:#263c5b;
+    padding:23px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    animation:floatPreview 4s ease-in-out infinite;
+}
+@keyframes floatPreview {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-8px); }
+}
+.ai-status {
+    width:9px;
+    height:9px;
+    background:#22c55e;
+    border-radius:50%;
+    display:inline-block;
+    box-shadow:0 0 0 4px #dcfce7;
+}
+.ai-bubble {
+    padding:13px 15px;
+    border-radius:14px;
+    margin-top:13px;
+    font-size:13px;
+    line-height:1.6;
+}
+.ai-user {
+    background:#eaf3ff;
+    margin-left:35px;
+}
+.ai-answer {
+    background:#f3f6fb;
+    margin-right:15px;
+}
+.ai-fake-input {
+    margin-top:17px;
+    padding:12px;
+    border:1px solid #e4eaf3;
+    border-radius:11px;
+    color:#9aa8ba;
+    font-size:12px;
+}
+.section-heading {
+    font-weight:850;
+    color:#172b4d;
+}
+.section-subtitle {
+    color:#8491a5;
+    font-size:14px;
+}
+.landing-feature {
+    background:white;
+    padding:25px;
+    border:1px solid #e8eef8;
+    border-radius:19px;
+    height:100%;
+    transition:.3s;
+}
+.landing-feature:hover {
+    transform:translateY(-6px);
+    box-shadow:0 14px 32px rgba(30,65,120,.09);
+}
+.landing-icon {
+    height:48px;
+    width:48px;
+    display:grid;
+    place-items:center;
+    border-radius:15px;
+    background:#eaf3ff;
+    color:#1769d2;
+    font-size:22px;
+    margin-bottom:17px;
+}
+.landing-feature h5 {
+    font-weight:750;
+    color:#172b4d;
+}
+.landing-feature p {
+    color:#8491a5;
+    font-size:13px;
+    line-height:1.7;
+}
+.how-section {
+    padding:30px;
+    border-radius:22px;
+    background:#f0f6ff;
+}
+.step-number {
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:#1769d2;
+    color:white;
+    font-weight:800;
+    margin-bottom:13px;
+}
+@media(max-width:768px) {
+    .landing-hero { padding:32px 23px; }
+    .ai-preview { margin-top:10px; }
+}
+</style>
+
+<div class="landing">
+
+    <!-- HERO SECTION -->
+    <section class="landing-hero mb-5">
+        <div class="hero-content">
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-7">
+                    <span class="landing-tag">
+                        <i class="bi bi-stars me-2"></i>24/7 AI STUDENT SUPPORT
+                    </span>
+
+                    <h1 class="mt-4">
+                        Your learning.<br>
+                        Your questions.<br>
+                        <span class="landing-gradient">Your AI companion.</span>
+                    </h1>
+
+                    <p class="mt-3">
+                        Meet EduConnect AI — your intelligent student
+                        support platform for academic guidance, exam
+                        preparation, career planning and everyday questions.
+                    </p>
+
+                    <div class="d-flex gap-3 flex-wrap mt-4">
+                        <a class="btn landing-primary"
+                           href="{{ url_for('auth.register') }}">
+                            Get Started <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+
+                        <a class="btn landing-secondary"
+                           href="{{ url_for('auth.login') }}">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            Sign In
+                        </a>
+                    </div>
+
+                    <div class="mt-4 small" style="color:#dceaff">
+                        <i class="bi bi-shield-check me-2"></i>
+                        Designed to make student support simpler.
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="ai-preview">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="landing-icon mb-0">
+                                <i class="bi bi-robot"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">EduConnect AI</div>
+                                <div class="small text-secondary">
+                                    <span class="ai-status me-2"></span>
+                                    AI Assistant
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-bubble ai-user">
+                            How can I prepare for my exams?
+                        </div>
+
+                        <div class="ai-bubble ai-answer">
+                            Make a realistic study plan, revise actively,
+                            practise previous questions and take short
+                            breaks. Which subject are you preparing for?
+                        </div>
+
+                        <div class="ai-fake-input">
+                            Ask EduConnect AI anything...
+                            <i class="bi bi-send-fill float-end text-primary"></i>
+                        </div>
+
+                        <div class="text-center small text-secondary mt-3">
+                            Your smart student companion
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="mb-5">
+        <div class="text-center mb-4">
+            <span class="landing-tag"
+                  style="background:#eaf3ff;color:#1769d2">
+                OUR FEATURES
+            </span>
+            <h2 class="section-heading mt-3">Everything students need</h2>
+            <p class="section-subtitle">
+                Smart tools designed to support your academic journey.
+            </p>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="landing-feature">
+                    <div class="landing-icon">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <h5>AI Smart Chat</h5>
+                    <p>
+                        Ask questions naturally and get AI-powered
+                        answers for your academic needs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="landing-feature">
+                    <div class="landing-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <h5>Chat History</h5>
+                    <p>
+                        Access previous conversations and continue
+                        where you left off.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="landing-feature">
+                    <div class="landing-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h5>Student Support</h5>
+                    <p>
+                        Create support tickets when you need
+                        additional assistance from staff.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section mb-4">
+        <div class="text-center mb-4">
+            <h2 class="section-heading">How EduConnect AI works</h2>
+            <p class="section-subtitle">
+                Get started in three simple steps.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-number">01</div>
+                <h5 class="fw-bold">Create an account</h5>
+                <p class="small text-secondary">
+                    Register to access your personal student workspace.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-number">02</div>
+                <h5 class="fw-bold">Ask your question</h5>
+                <p class="small text-secondary">
+                    Chat with the AI assistant about your questions.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-number">03</div>
+                <h5 class="fw-bold">Get assistance</h5>
+                <p class="small text-secondary">
+                    Receive guidance and track your support requests.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="text-center py-4">
+        <h2 class="section-heading">Ready to get started?</h2>
+        <p class="section-subtitle">
+            Make your student experience smarter with EduConnect AI.
+        </p>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg mt-2">
+            Create Your Account <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+    </section>
+
+</div>
+
+{% endblock %}

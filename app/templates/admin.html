@@ -1,0 +1,457 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | EduConnect AI{% endblock %}
+
+{% block content %}
+
+<style>
+.admin-wrap {
+    animation: adminFade .7s ease both;
+}
+
+@keyframes adminFade {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #6475e8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.admin-heading h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #172554;
+}
+
+.admin-date {
+    padding: 11px 17px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid rgba(148,163,184,.2);
+    color: #64748b;
+    font-size: 13px;
+}
+
+.admin-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border-radius: 24px;
+    color: white;
+    background: linear-gradient(120deg,#263b91,#5369df,#8872e9);
+    box-shadow: 0 15px 35px rgba(67,84,180,.2);
+    margin-bottom: 25px;
+}
+
+.admin-hero h3 {
+    font-weight: 800;
+    font-size: 25px;
+}
+
+.admin-hero p {
+    color: rgba(255,255,255,.8);
+    margin-bottom: 0;
+}
+
+.hero-circle {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.09);
+    right: 50px;
+    top: -65px;
+    animation: floatCircle 6s ease-in-out infinite;
+}
+
+.hero-circle.second {
+    width: 100px;
+    height: 100px;
+    right: 170px;
+    top: 75px;
+    animation-delay: 1s;
+}
+
+@keyframes floatCircle {
+    50% { transform: translateY(18px); }
+}
+
+.admin-stat {
+    height: 100%;
+    padding: 23px;
+    border-radius: 21px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 8px 28px rgba(30,41,59,.06);
+    transition: .3s ease;
+    animation: adminFade .8s ease both;
+}
+
+.admin-stat:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 35px rgba(30,41,59,.12);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 21px;
+}
+
+.icon-blue { background: #e5edff; color: #4263d8; }
+.icon-purple { background: #eee8ff; color: #8755d8; }
+.icon-green { background: #e0f8eb; color: #15965c; }
+
+.stat-label {
+    color: #77839a;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 17px;
+}
+
+.stat-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: #172554;
+    margin-top: 3px;
+}
+
+.admin-panel {
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 21px;
+    padding: 24px;
+    box-shadow: 0 8px 28px rgba(30,41,59,.05);
+    margin-bottom: 22px;
+    transition: .3s;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.panel-heading h5 {
+    color: #172554;
+    font-weight: 800;
+    margin: 0;
+}
+
+.panel-subtitle {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.admin-table {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.admin-table thead th {
+    background: #f5f7ff;
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    border: none;
+    padding: 15px;
+}
+
+.admin-table tbody td {
+    padding: 15px;
+    color: #475569;
+    font-size: 13px;
+    border-color: #edf0f7;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.user-name {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #e8edff;
+    color: #5268d8;
+    font-weight: 800;
+    margin-right: 8px;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #edf1ff;
+    color: #5268d8;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.ticket-row {
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0f7;
+}
+
+.ticket-row:last-child {
+    border-bottom: none;
+}
+
+.ticket-subject {
+    color: #26344f;
+    font-size: 14px;
+}
+
+.ticket-meta {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.ticket-row .form-select {
+    max-width: 140px;
+    border-radius: 10px;
+    border-color: #e2e8f0;
+}
+
+.update-btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 7px 15px;
+}
+
+.empty-admin {
+    padding: 28px;
+    text-align: center;
+    color: #94a3b8;
+    background: #f8faff;
+    border-radius: 14px;
+}
+
+@media(max-width: 600px) {
+    .admin-hero { padding: 23px; }
+    .admin-heading h2 { font-size: 24px; }
+    .admin-panel { padding: 16px; }
+}
+</style>
+
+<div class="admin-wrap">
+
+    <div class="admin-heading">
+        <div>
+            <span class="eyebrow">ADMINISTRATION PANEL</span>
+            <h2 class="mt-2 mb-1">Admin Dashboard 👋</h2>
+            <p class="text-secondary mb-0">
+                Manage users, monitor support and control your platform.
+            </p>
+        </div>
+        <div class="admin-date">
+            <i class="bi bi-shield-check me-2"></i>
+            Administrator Workspace
+        </div>
+    </div>
+
+    <div class="admin-hero">
+        <div class="hero-circle"></div>
+        <div class="hero-circle second"></div>
+        <div style="position:relative;z-index:2">
+            <span class="small fw-bold text-uppercase" style="letter-spacing:2px">
+                EDUCONNECT AI
+            </span>
+            <h3 class="mt-2">Welcome to Admin Control Center</h3>
+            <p>Everything you need to manage your student support platform.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="admin-stat">
+                <div class="stat-top">
+                    <div class="stat-label mt-0">REGISTERED USERS</div>
+                    <div class="stat-icon icon-blue">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+                <div class="stat-number">{{ users|length }}</div>
+                <small class="text-secondary">Total platform users</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-stat">
+                <div class="stat-top">
+                    <div class="stat-label mt-0">SUPPORT TICKETS</div>
+                    <div class="stat-icon icon-purple">
+                        <i class="bi bi-ticket-perforated-fill"></i>
+                    </div>
+                </div>
+                <div class="stat-number">{{ tickets|length }}</div>
+                <small class="text-secondary">Total submitted tickets</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="admin-stat">
+                <div class="stat-top">
+                    <div class="stat-label mt-0">FAQ ARTICLES</div>
+                    <div class="stat-icon icon-green">
+                        <i class="bi bi-question-circle-fill"></i>
+                    </div>
+                </div>
+                <div class="stat-number">{{ faq_count }}</div>
+                <small class="text-secondary">Available FAQ entries</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- USERS TABLE -->
+    <div class="admin-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h5><i class="bi bi-people me-2 text-primary"></i>User Management</h5>
+                <div class="panel-subtitle">Registered accounts on your platform</div>
+            </div>
+            <span class="role-badge">{{ users|length }} Users</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email Address</th>
+                        <th>Role</th>
+                        <th>Joined Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>
+                            <span class="user-avatar">
+                                {{ u.full_name[:1]|upper }}
+                            </span>
+                            <span class="user-name">{{ u.full_name }}</span>
+                        </td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            <span class="role-badge">{{ u.role }}</span>
+                        </td>
+                        <td>
+                            <i class="bi bi-calendar3 me-1 text-secondary"></i>
+                            {{ u.created_at.strftime('%d %b %Y') }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-admin">
+                                <i class="bi bi-people fs-3 d-block mb-2"></i>
+                                No registered users found.
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TICKET MANAGEMENT -->
+    <div class="admin-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h5><i class="bi bi-headset me-2 text-primary"></i>Support Ticket Management</h5>
+                <div class="panel-subtitle">Review tickets and update their status</div>
+            </div>
+            <span class="role-badge">{{ tickets|length }} Tickets</span>
+        </div>
+
+        {% for t in tickets %}
+
+        <form class="ticket-row d-flex flex-wrap align-items-center gap-3"
+              method="post"
+              action="{{ url_for('tickets.update_ticket', ticket_id=t.id) }}">
+
+            <div class="flex-grow-1">
+                <div class="ticket-subject fw-bold">
+                    <i class="bi bi-chat-left-text me-2 text-primary"></i>
+                    {{ t.subject }}
+                </div>
+                <div class="ticket-meta">
+                    <i class="bi bi-person me-1"></i>
+                    {{ t.user.full_name }}
+                    <span class="mx-2">·</span>
+                    Current status: {{ t.status }}
+                </div>
+            </div>
+
+            <select class="form-select form-select-sm w-auto"
+                    name="status">
+                <option {% if t.status == 'Open' %}selected{% endif %}>Open</option>
+                <option {% if t.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option {% if t.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary btn-sm update-btn">
+                <i class="bi bi-check2-circle me-1"></i> Update
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="empty-admin">
+            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+            No support tickets yet.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+```
