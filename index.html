@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero p-4 p-md-5 rounded-4">
+ <div class="row align-items-center g-4"><div class="col-lg-7">
+ <span class="eyebrow">24/7 STUDENT HELP DESK</span>
+ <h1 class="display-4 fw-bold mt-3">Your questions.<br><span class="gradient-text">Clearer answers.</span></h1>
+ <p class="lead text-secondary mt-3">An AI-powered support companion for study guidance, exam preparation, career planning and everyday student questions.</p>
+ <div class="d-flex gap-2 flex-wrap mt-4"><a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">Get started</a><a class="btn btn-outline-secondary btn-lg" href="{{ url_for('auth.login') }}">Sign in</a></div>
+ </div><div class="col-lg-5"><div class="preview-card"><div class="d-flex align-items-center gap-2 mb-3"><span class="status-dot"></span><b>Student Support Assistant</b></div><div class="bubble user-bubble">How can I prepare for exams?</div><div class="bubble bot-bubble">Make a realistic study plan, revise actively, practise past questions and take short breaks. Which subject are you preparing for?</div><div class="fake-input">Ask your question…　➤</div></div></div></div>
+</section>
+<div class="row g-3 mt-3">
+ {% for icon,title,desc in [('✦','AI chat','Ask questions in natural language.'),('◷','Chat history','Return to your previous conversations.'),('✓','Human support','Create a ticket when you need staff help.')] %}
+ <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon">{{ icon }}</div><h5>{{ title }}</h5><p class="text-secondary mb-0">{{ desc }}</p></div></div>
+ {% endfor %}
+</div>
+{% endblock %}
