@@ -2,7 +2,6 @@
 import os
 from dotenv import load_dotenv
 
-# Load environment variables from project root .env
 load_dotenv()
 
 from flask import Flask
@@ -17,6 +16,18 @@ login_manager = LoginManager()
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    # Gemini API key diagnostic (does not reveal the key)
+    print(
+        "RENDER API KEY PRESENT:",
+        bool(os.environ.get("GEMINI_API_KEY")),
+        flush=True
+    )
+    print(
+        "FLASK CONFIG KEY PRESENT:",
+        bool(app.config.get("GEMINI_API_KEY")),
+        flush=True
+    )
 
     os.makedirs(
         os.path.join(app.root_path, "..", "instance"),
