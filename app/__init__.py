@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 
@@ -37,12 +38,10 @@ def create_app():
     from app.routes.auth import auth_bp
     from app.routes.main import main_bp
     from app.routes.chat import chat_bp
-    from app.routes.tickets import tickets_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(chat_bp)
-    app.register_blueprint(tickets_bp)
 
     with app.app_context():
         db.create_all()

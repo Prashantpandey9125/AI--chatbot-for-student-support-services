@@ -6,7 +6,6 @@
 {% block content %}
 
 <style>
-/* MAIN CHAT LAYOUT */
 .chat-layout {
     display: grid;
     grid-template-columns: 285px minmax(0, 1fr);
@@ -20,7 +19,6 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* SIDEBAR */
 .chat-sidebar {
     background: linear-gradient(155deg, #102448, #173d78 65%, #2563eb);
     border-radius: 22px;
@@ -113,7 +111,6 @@
     overflow-y: auto;
 }
 
-/* CHAT HISTORY ITEM */
 .session-item {
     display: flex;
     align-items: center;
@@ -151,7 +148,6 @@
     border-left: 3px solid #93c5fd;
 }
 
-/* DELETE BUTTON */
 .session-delete-form {
     margin: 0;
     flex-shrink: 0;
@@ -213,7 +209,6 @@
     line-height: 1.5;
 }
 
-/* MAIN CHAT PANEL */
 .chat-main {
     min-width: 0;
     background: white;
@@ -297,7 +292,6 @@
     50% { opacity: .4; transform: scale(.75); }
 }
 
-/* MESSAGE AREA */
 .messages {
     flex: 1;
     padding: 28px;
@@ -382,7 +376,6 @@
     margin-right: 3px;
 }
 
-/* TYPING ANIMATION */
 .typing-bubble {
     display: flex;
     gap: 5px;
@@ -407,7 +400,6 @@
     30% { transform: translateY(-7px); opacity: 1; }
 }
 
-/* WELCOME SCREEN */
 .empty-chat {
     min-height: 420px;
     display: flex;
@@ -484,7 +476,6 @@
     box-shadow: 0 8px 20px rgba(37,99,235,.08);
 }
 
-/* COMPOSER */
 .chat-compose-wrap {
     padding: 17px 23px 20px;
     background: white;
@@ -536,7 +527,6 @@
     margin-top: 10px;
 }
 
-/* MOBILE */
 @media(max-width: 991px) {
     .chat-layout {
         grid-template-columns: 1fr;
@@ -565,9 +555,7 @@
 }
 
 @media(max-width: 576px) {
-    .chat-top {
-        padding: 15px;
-    }
+    .chat-top { padding: 15px; }
 
     .messages {
         padding: 17px 12px;
@@ -575,26 +563,18 @@
         max-height: 55vh;
     }
 
-    .message-content {
-        max-width: 88%;
-    }
+    .message-content { max-width: 88%; }
 
     .empty-chat {
         min-height: 350px;
         padding: 15px 5px;
     }
 
-    .empty-chat h3 {
-        font-size: 20px;
-    }
+    .empty-chat h3 { font-size: 20px; }
 
-    .suggestion-grid {
-        grid-template-columns: 1fr;
-    }
+    .suggestion-grid { grid-template-columns: 1fr; }
 
-    .chat-compose-wrap {
-        padding: 12px;
-    }
+    .chat-compose-wrap { padding: 12px; }
 
     .online-status {
         font-size: 9px;
@@ -612,7 +592,6 @@
 
 <div class="chat-layout">
 
-    <!-- SIDEBAR -->
     <aside class="chat-sidebar">
 
         <div class="sidebar-brand">
@@ -634,7 +613,6 @@
             <i class="bi bi-clock-history me-1"></i> YOUR CONVERSATIONS
         </div>
 
-        <!-- CHAT HISTORY WITH DELETE OPTION -->
         <div class="session-list">
 
             {% for s in sessions %}
@@ -689,7 +667,6 @@
 
     </aside>
 
-    <!-- MAIN CHAT -->
     <section class="chat-main">
 
         <header class="chat-top">
@@ -817,11 +794,9 @@
         {% else %}
 
         <div class="chat-compose-wrap">
-
             <div class="chat-hint">
                 Start a new conversation to begin chatting with your AI assistant.
             </div>
-
         </div>
 
         {% endif %}
@@ -879,7 +854,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('chatForm');
     const box = document.getElementById('messages');
 
-    // SCROLL TO LATEST MESSAGE
     if (box) {
         box.scrollTop = box.scrollHeight;
     }
@@ -993,9 +967,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const controller = new AbortController();
 
+            // WAIT UP TO 4 MINUTES FOR GEMINI
             const timeout = setTimeout(function () {
                 controller.abort();
-            }, 120000);
+            }, 240000);
 
             try {
 
@@ -1034,7 +1009,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 waiting.remove();
 
                 const errorMessage = error.name === 'AbortError'
-                    ? 'Request timed out. Please try again.'
+                    ? 'Request timed out after 4 minutes. Please try again.'
                     : error.message;
 
                 addMessage('Assistant', 'Error: ' + errorMessage);
@@ -1062,7 +1037,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const prompt = button.dataset.prompt;
 
-            // CREATE CONVERSATION FIRST IF NONE IS OPEN
             if (!document.getElementById('chatForm')) {
 
                 try {

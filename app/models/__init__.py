@@ -22,12 +22,6 @@ class User(UserMixin, db.Model):
         cascade="all, delete-orphan"
     )
 
-    tickets = db.relationship(
-        "SupportTicket",
-        backref="user",
-        lazy=True
-    )
-
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 
@@ -51,7 +45,10 @@ class ChatSession(db.Model):
 
 
 class Message(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
     session_id = db.Column(
         db.Integer,
         db.ForeignKey("chat_session.id"),
@@ -67,19 +64,6 @@ class FAQ(db.Model):
     question = db.Column(db.String(300), nullable=False)
     answer = db.Column(db.Text, nullable=False)
     category = db.Column(db.String(80), default="General")
-
-
-class SupportTicket(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    subject = db.Column(db.String(180), nullable=False)
-    description = db.Column(db.Text, nullable=False)
-    status = db.Column(db.String(30), default="Open")
-    user_id = db.Column(
-        db.Integer,
-        db.ForeignKey("user.id"),
-        nullable=False
-    )
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 
 class PasswordResetOTP(db.Model):
